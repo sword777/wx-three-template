@@ -1,0 +1,36 @@
+{
+  "description": "WeChat Mini Game config generated from wx-three-template",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "postcss": false,
+    "minified": true,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": false,
+    "uploadWithSourceMap": false,
+    "compileHotReloads": false,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "enableEnginePlugin": false,
+    "packNpmManually": false,
+    "packNpmRelationList": []
+  },
+  "compileType": "minigame",
+  "libVersion": "3.6.0",
+  "appid": "touristappid",
+  "projectname": "wx-three-template"
+}

@@ -1,0 +1,19 @@
+---
+description: Rules for AI-assisted Three.js + WeChat Mini Game procedural 3D development
+globs:
+  - "src/**/*.ts"
+  - "wechat/**/*"
+alwaysApply: true
+---
+
+# WeChat Mini Game + Three.js AI Coding Rules
+
+1. **Platform Isolation**: Never call `wx.*`, `window.*`, `document.*`, or `localStorage` inside `src/game/`, `src/graphics/`, `src/audio/`, or `src/ui/`. Always route platform access through `PlatformBridge` (`src/platform/types.ts`).
+2. **Entry Order**: Keep `src/entry/wechatAdapterEntry.ts` and `src/platform/wechatAdapter.ts` completely free of `three` imports so `adapter.js` patches globals before `main.js` executes.
+3. **Mobile Performance**:
+   - No `new THREE.Vector3` / `Matrix4` / `Color` / `Geometry` / `Material` allocations inside `update()` or animation ticks.
+   - Use `precision mediump float;` in custom fragment shaders.
+   - Prefer `InstancedMesh` and procedural `Offscreen2DSurface` textures over static images/models.
+   - Always call `disposeObject3D()` when tearing down or reseeding procedural geometry.
+4. **4MB Package Budget**: Do not bundle raw `.png`, `.mp3`, or `.glb` files into `dist-wechat/`. Generate visuals with shaders/canvas and SFX with `ProceduralAudio`.
+5. **Verification**: After changes, run `npm run verify`, `npm run typecheck`, and `npm run build:wechat` to confirm the `dist-wechat/` output stays well under the 4 MB limit.
