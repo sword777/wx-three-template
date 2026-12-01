@@ -12,6 +12,8 @@ const requiredFiles = [
   'vite.config.ts',
   'vite.config.wechat.ts',
   'AGENTS.md',
+  'README.md',
+  'docs/PRODUCT_PLAYBOOK.md',
   '.cursor/rules/wechat-threejs-game.mdc',
   'wechat/game.json',
   'wechat/project.config.json',

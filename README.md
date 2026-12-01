@@ -83,6 +83,6 @@ npm run build:web   # 构建可部署至 itch.io / 小红书小工具 / GitHub P
 
 ## 基于此母版开新游戏的 3 步流程
 
-1. 修改 `src/config/gameConfig.ts` 中的游戏标题、屏幕方向（若需横屏同步修改 `wechat/game.json` 的 `deviceOrientation: "landscape"`）与广告位 ID。
-2. 保留 `src/platform/`、`src/graphics/GraphicsEngine.ts`、`src/audio/ProceduralAudio.ts`、`src/game/GameApp.ts` 骨架，替换 `src/game/DemoScene.ts` 为你的具体玩法。
-3. 提示你的 AI Coding 工具先阅读 `AGENTS.md`，并在每次迭代后运行 `npm run verify && npm run typecheck && npm run build:wechat`。
+1. 建议在 GitHub 仓库设置中开启 **Template repository**，后续开新游戏直接点击 **Use this template** 生成独立仓库，保持本仓库作为通用母版（详见 [产品落地与无买量 IAA 变现手册](docs/PRODUCT_PLAYBOOK.md)）。
+2. 修改 `src/config/gameConfig.ts` 中的游戏标题、屏幕方向（若需横屏同步修改 `wechat/game.json` 的 `deviceOrientation: "landscape"`）与广告位 ID。
+3. 保留 `src/platform/`、`src/graphics/GraphicsEngine.ts`、`src/audio/ProceduralAudio.ts`、`src/game/GameApp.ts` 骨架，替换 `src/game/DemoScene.ts` 为你的具体玩法，并配合 `AGENTS.md` 在每次迭代后运行 `npm run verify && npm run typecheck && npm run build:wechat`。
